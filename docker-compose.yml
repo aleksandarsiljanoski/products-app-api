@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: ace
+      POSTGRES_PASSWORD: ace123
+      POSTGRES_DB: ProductsAppDb
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: ./ProductsApplication/Dockerfile
+    container_name: products_api
+    depends_on:
+      - db
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=ProductsAppDb;Username=ace;Password=ace123"
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres_data:
