@@ -12,6 +12,17 @@ namespace ProductsApplication
 
             // Add services to the container.
 
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowFrontend",
+                    policy =>
+                    {
+                        policy.WithOrigins("http://localhost:5173")
+                              .AllowAnyHeader()
+                              .AllowAnyMethod();
+                    });
+            });
+
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
             ?? builder.Configuration["ConnectionStrings__DefaultConnection"];
 
@@ -41,6 +52,8 @@ namespace ProductsApplication
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
+
+            app.UseCors("AllowFrontend");
 
 
             app.MapControllers();

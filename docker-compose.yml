@@ -25,5 +25,16 @@ services:
     ports:
       - "8080:8080"
 
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: products_frontend
+    depends_on:
+      - api
+    ports:
+      - "5173:80"
+    restart: always
+
 volumes:
   postgres_data:
